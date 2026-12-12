@@ -9,7 +9,8 @@ const {isUtf8} = require('node:buffer');
 
 const files = Object.freeze([
   '.gitignore', '.gitattributes', 'README.md', 'Hemlight.html',
-  'test-hemlight.cjs', 'verify-privacy.cjs'
+  'test-hemlight.cjs', 'verify-privacy.cjs',
+  'docs/PROJECT_HANDOFF.md', 'docs/hemlight.png'
 ]);
 const coverHash = '8fb36061808132b9a3deae51c0967656cabf2480ae6d8869762ea8f431312eea';
 const policy = "default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'";
@@ -51,6 +52,20 @@ function checkGame(source) {
     'unexpected executable script');
   check(!/<(?:base|link|iframe|embed|object|form|a|audio|video|source|track)\b|\bhttp-equiv\b|\b(?:src|srcset|href|poster|action|formaction|ping|background|srcdoc)\s*=|\bdata:|\x40import\b|\b(?:url|image-set)\s*\(/i.test(text),
     'unexpected asset or navigation');
+  // Only these three calls may touch the game's own progress record.
+  const calls = [
+    "window.localStorage.getItem('hemlight.v1')",
+    "window.localStorage.setItem('hemlight.v1',JSON.stringify(record))",
+    "window.localStorage.removeItem('hemlight.v1')"
+  ];
+  if (text.includes('localStorage')) {
+    check(text.includes("const record={level,board:board.join(''),moves,finished:[...finished],usedHints:[...usedHints]};"),
+      'unexpected progress fields');
+    for (const call of calls) {
+      check(text.includes(call), 'unexpected progress access');
+      text = text.replace(call, '');
+    }
+  }
   check(!/\b(?:fetch|XMLHttpRequest|WebSocket|EventSource|WebTransport|RTCPeerConnection|sendBeacon|navigator|location|postMessage|BroadcastChannel|Worker|SharedWorker|serviceWorker|importScripts|localStorage|sessionStorage|indexedDB|openDatabase|caches|cookie|cookieStore|storage|analytics|telemetry|gtag|dataLayer|mixpanel|amplitude|sentry)\b/i.test(text),
     'network, analytics or storage API');
   check(!/\b(?:open|import|eval|Function|Image)\s*\(|\b(?:setAttribute|createElement)\s*\(\s*['"](?:src|href|script|iframe|link|img)['"]|\\(?:u\{?|x)[\da-f]{2}/i.test(text),
@@ -60,6 +75,12 @@ function checkGame(source) {
 
 function verifyFile(name, bytes) {
   check(files.includes(name), 'file outside allowlist');
+  if (name === 'docs/hemlight.png') {
+    check(Buffer.isBuffer(bytes) && createHash('sha256').update(bytes).digest('hex') ===
+      'f6a7d48d19c6ea2ef8da5ceeb34fc667488efd7ea8bca00a95f26d855ab70bc0',
+      'gameplay capture changed and requires a new review');
+    return true;
+  }
   check(Buffer.isBuffer(bytes) && isUtf8(bytes) && !bytes.includes(0), 'expected UTF-8 text');
   const source = bytes.toString('utf8');
   const text = (name === 'Hemlight.html' ? checkGame(source) : source).normalize('NFKC');
@@ -92,7 +113,7 @@ function main() {
     verifyFile(name, fs.readFileSync(file));
   }
   if (staged || fs.existsSync(path.join(__dirname, '.git'))) verifyIndex(staged);
-  console.log('Privacy checks passed for all six approved files' + (staged ? ' and the complete Git index.' : '.'));
+  console.log('Privacy checks passed for all ' + files.length + ' approved files' + (staged ? ' and the complete Git index.' : '.'));
 }
 
 module.exports = {files, verifyFile};

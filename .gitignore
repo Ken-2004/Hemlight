@@ -6,3 +6,7 @@
 !/Hemlight.html
 !/test-hemlight.cjs
 !/verify-privacy.cjs
+!/docs/
+/docs/*
+!/docs/PROJECT_HANDOFF.md
+!/docs/hemlight.png

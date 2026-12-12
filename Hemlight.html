@@ -2,91 +2,228 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
 <meta name="referrer" content="no-referrer">
-<title>Hemlight • Five crossings</title>
+<title>Hemlight · A winter journey</title>
 <style>
-:root{color-scheme:dark;--ink:#081724;--ivory:#fcf1d5;--gold:#ffc77d;--mint:#85ddc6;--faded:#b6ced1;--line:#add8d137}
-*{box-sizing:border-box}body{margin:0;font:16px/1.4 'Segoe UI',system-ui,sans-serif;color:var(--ivory);background:radial-gradient(ellipse at 50% 39%,#174056 0%,#0c2638 35%,#071727 72%,#060f1d);min-height:100svh}
-button,select{font:inherit;background:#112f3d;color:var(--ivory);border:1px solid #7cafab7a;border-radius:8px;cursor:pointer;padding:.59em .91em;transition:background .18s,box-shadow .18s;touch-action:manipulation}
-button:hover:not(:disabled),select:hover{background:#1d515a;border-color:var(--mint)}button:disabled{cursor:default;opacity:.48}button:focus-visible,select:focus-visible{outline:3px solid white;outline-offset:3px}
-button.go{border:1px solid #fdd795;background:#ffca80;color:#322116;font-weight:700;padding:.72em 1.65em;box-shadow:0 5px 24px #ffad491a}button.go:hover:not(:disabled){color:#172d34;background:#ffe3a9}
-h1,h2,p{margin:0}h1,h2,.brand{font:normal 500 2.15rem/1.12 Georgia,serif}small,.label{font-size:.73rem;font-weight:650;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
-[hidden]{display:none!important}#intro{display:flex;flex-direction:column;min-height:100svh;align-items:center;text-align:center;justify-content:center;padding:24px 14px 28px}
-#intro h1{font-size:clamp(3.5rem,7.9vw,6.4rem);letter-spacing:-.055em;line-height:1.05;color:#ffedc7}#intro p{font:italic 1.12rem/1.5 Georgia,serif;color:#ffedcc;margin:7px auto 15px;max-width:35em}
-#intro img{display:block;width:min(100%,980px,94vh);margin:10px auto 0;border-radius:48% 48% 12px 12px / 10% 10% 12px 12px;mask-image:linear-gradient(0deg,transparent,#000 11%,#000 90%,transparent)}
-.sub{color:var(--faded);font-size:.85rem}#intro .sub{padding-top:13px;font-size:.79rem}
-main{max-width:1120px;margin:auto;padding:0 27px 20px}header,.row,.group,.actions,.tray,.wingstats{display:flex;align-items:center;gap:10px}
-header{justify-content:space-between;border-bottom:1px solid var(--line);padding:14px 0;margin-bottom:15px}
-.brand{font-size:1.85rem;background:none;padding:0 .2em 0 0;border:0;letter-spacing:-.04em}
-header .group{font-size:.86rem;gap:7px}.row{justify-content:space-between}.right{text-align:right}
-#chap{font:normal 1.9rem/1.23 Georgia,serif;letter-spacing:-.025em}.introline{font:italic 1.02rem/1.52 Georgia,serif;color:#f5e4c6;max-width:53%;text-align:right}
-.wingstats{margin:12px auto 0;justify-content:space-between;max-width:750px;text-align:center;position:relative;z-index:2}
-.wingstats b{font:normal 2.1rem Georgia,serif;margin:0 .2em}.wingstats small{color:var(--faded)}#balance{font-size:.95rem;font-weight:650;color:var(--gold)}#wind{color:#b6e5df;font-size:.86rem}#meter{height:4px;background:#78aba764;margin:6px 0;border-radius:9px;position:relative}#meter:after{content:'';width:1px;height:11px;position:absolute;background:var(--faded);top:-3px;left:50%}
-#needle{position:absolute;background:var(--gold);border:2px solid var(--ink);width:13px;height:13px;top:-5px;border-radius:50%;transform:translateX(-50%);transition:left .33s;z-index:2}
-#sky{position:relative;max-width:min(100%,max(760px,106vh));margin:-5px auto 0}#moth{position:relative;transition:transform .4s cubic-bezier(.27,1.4,.7,1);transform-origin:center}
-#art{width:100%;display:block;overflow:visible}.pin{position:absolute;transform:translate(-50%,-50%);padding:0;border:1.5px dashed #efd2a4ba;border-radius:50%;width:11.1%;aspect-ratio:1;background:#0a2032cf;display:grid;place-items:center;color:#e7ca96;box-shadow:0 0 0 5px #07182242}
-.pin:not(.filled):before{content:'+';font:300 clamp(1.1rem,3.6vw,2.55rem)/1 Georgia,serif}.pin.filled{background:#0c2432cc;border:1px solid #f3e6bd77}
-.pin .factor{position:absolute;bottom:-22%;left:50%;transform:translateX(-50%);background:#0b1e2e;color:var(--ivory);white-space:nowrap;border:1px solid #5d8a8e;border-radius:15px;font-size:clamp(.65rem,1.35vw,.88rem);padding:.08em .63em;font-weight:600;pointer-events:none}
-.pin.hot{border:2px solid var(--gold);box-shadow:0 0 18px #ffbf5c85}.pin.cold .factor{background:#c2eafa;color:#102b3b}.pin.pick{outline:3px solid var(--gold);outline-offset:4px}.pin.ok{border:2px solid var(--mint);box-shadow:0 0 20px #87ffe850}.pin.invalid .factor{background:#ffcfb9;color:#3e1313}.pin svg{width:92%;height:92%;pointer-events:none}
-.tray{justify-content:center;flex-wrap:wrap;gap:9px;padding:12px 0}.piece{width:clamp(155px,24%,214px);display:flex;align-items:center;text-align:left;padding:8px 11px;gap:9px;background:#0b202fde}.piece strong{display:block;font-size:.96rem;line-height:1.3}.piece svg{width:43px;flex-shrink:0}.piece span{font-size:.78rem;color:var(--faded)}.piece[aria-pressed=true]{border-color:var(--gold);background:#394038;box-shadow:inset 0 0 0 1px var(--gold)}
-#status{text-align:center;min-height:1.4em;font-weight:550;color:var(--ivory);font-size:1.02rem}#message{margin:7px auto 12px;text-align:center;min-height:1.5em;max-width:760px}.actions{justify-content:center;flex-wrap:wrap;font-size:.91rem}.actions .go{padding:.59em 1.1em}#notes{max-width:855px;border-top:1px solid var(--line);margin:18px auto 0;padding:12px 5px;font-size:.85rem;text-align:center;color:var(--faded)}
-dialog{padding:26px;max-width:min(490px,92vw);background:#102b3b;border-radius:18px;border:1px solid #a8ccb799;color:var(--ivory);box-shadow:0 20px 100px #0008}dialog h2{font-size:1.85rem;margin:6px 0 14px}dialog::backdrop{background:#030c19cc;backdrop-filter:blur(5px)}dialog p{margin:12px 0;color:#dce8e4}dialog button{margin-top:9px}dialog li{margin:9px 0}dialog ol{padding-left:1.3rem}
-#journey{color:var(--mint);display:block;font-weight:600}#fly{animation:arrive .45s}#distance{align-self:center;min-width:168px}
-@keyframes takeoff{0%{transform:translateY(0)}25%{transform:translateY(10px)}100%{transform:translateY(-32px) scale(.94);filter:brightness(1.35)}}
-@keyframes arrive{from{opacity:0;transform:translateY(6px)}}.flying #moth{animation:takeoff .8s forwards}.flying{pointer-events:none}
-@media(min-width:830px) and (max-height:840px){main{max-width:980px}header{padding:9px 0;margin-bottom:9px}.wingstats{margin-top:4px}#sky{max-width:min(98%,max(628px,95vh))}.tray{padding:8px 0}.piece{padding:5px 9px}#notes{margin-top:10px;padding:8px 0}#message{margin:5px auto 9px}}
-@media(max-width:700px){main{padding:0 14px 16px}.brand{font-size:1.42rem}header{flex-wrap:wrap;gap:8px;padding:12px 0}.group button,.group select{padding:.58em .62em}header .group{font-size:.8rem}.row{display:block}.introline{font-size:.96rem;max-width:none;text-align:left;margin-top:5px}#chap{font-size:1.6rem}#distance{min-width:0;flex:1}.wingstats{margin:14px 0 6px}.wingstats small{display:block;font-size:.67rem}.wingstats b{font-size:1.8rem}.pin{width:12.5%}.pin .factor{bottom:-34%;padding:0 .35em;font-size:.63rem}.tray{gap:5px;flex-wrap:nowrap}.piece{flex:1;min-width:0;max-width:170px;justify-content:center;flex-direction:column;gap:1px;text-align:center;padding:7px 2px}.piece svg{width:36px}.piece strong{font-size:.82rem}.piece span{font-size:.74rem}#status{font-size:.94rem}.actions{gap:6px;font-size:.84rem}.actions button{padding:.61em .72em}#sky{margin:5px auto 8px}#intro p{font-size:1rem}#message{font-size:.83rem}}
-@media(max-width:420px){header{justify-content:center}.brand{margin-right:auto}header .group{gap:4px}.group button,.group select{font-size:.76rem;padding:.48em .42em}.wingstats{gap:8px}#balance{font-size:.81rem}#wind{font-size:.75rem}}
-@media(max-width:410px){.pin .factor{font-size:.62rem;letter-spacing:-.025em;padding:0 .19em}.pin.hot .factor,.pin.cold .factor{white-space:normal;line-height:1.05;width:35px;bottom:-46%}}
-#chap:focus{outline:none}
-#chap:focus-visible{box-shadow:inset 3px 0 var(--mint);padding-left:10px}
-.pin.pick:focus-visible{outline-color:white;box-shadow:0 0 0 4px var(--gold)}
-#fly.arriving{animation:arrive .42s}
+:root{color-scheme:dark;--ink:#071627;--ivory:#fff1d5;--gold:#f5c477;--mint:#9ce3cf;--faded:#c0d2d8;--line:#a4ccce42;--sky:#0b213a;--horizon:#29516b;--halo:#547d80;--cliff:#142f49}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--ink);color:var(--ivory);font:16px/1.4 "Segoe UI",system-ui,sans-serif;margin:0}
+button,select{color:var(--ivory);font:inherit;cursor:pointer;background:#143246;border:1px solid var(--line);border-radius:8px;padding:.65em 1em;transition:background-color .18s,border-color .18s,box-shadow .18s,transform .18s;touch-action:manipulation}
+button:not(:disabled):hover,select:hover{background-color:#20515d;border-color:#9bdccc}
+button:focus-visible,select:focus-visible{outline:3px solid #fff;outline-offset:3px}
+button:disabled{cursor:default;opacity:.58}
+button:active:not(:disabled){transform:translateY(1px)}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,.brand{font:normal 2.1rem/1.13 Georgia,serif}
+.kicker,small{color:var(--gold);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;font-weight:650}
+.ornament{display:flex;align-items:center;gap:16px;justify-content:center}
+.ornament:before,.ornament:after{content:"";width:52px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.ornament:after{transform:rotate(180deg)}
+.go{min-height:48px;padding:.7em 1.7em;color:#33220e;font-weight:650;border-radius:10px;border:1px solid #ffe6b3;background:linear-gradient(#ffda92,#efb86a);box-shadow:inset 0 0 0 3px #f3c678,inset 0 0 0 4px #be8236,0 8px 35px #010c18aa}
+.go:hover:not(:disabled){filter:brightness(1.1)}
+.go:disabled{background:#1b3949;color:#95b0b8;box-shadow:none;border-color:#446172;opacity:.86}
+#intro{height:max(100svh,510px);isolation:isolate;position:relative;overflow:hidden;text-align:center;background:radial-gradient(ellipse at center,#173955,#061426 75%)}
+#cover{position:absolute;width:min(104vw,155vh);height:auto;left:50%;top:54%;transform:translate(-50%,-50%);z-index:-2;mask-image:linear-gradient(transparent,#000 15% 82%,transparent),linear-gradient(90deg,transparent,#000 6% 94%,transparent);mask-composite:intersect}
+#intro:before{content:"";position:absolute;inset:0;background:linear-gradient(#0413259c,transparent 38% 65%,#03101fc9);z-index:-1}
+#mast{position:absolute;top:clamp(17px,5.5vh,80px);width:100%;text-shadow:0 3px 14px #001120}
+#title{font-size:clamp(60px,min(12vh,12vw),132px);letter-spacing:-.055em;margin:0 0 .075em;line-height:1.06;color:#fff0ce}
+#mast p{font:italic clamp(16px,2.35vh,23px)/1.4 Georgia,serif;color:#ffe9c1}
+#welcome{position:absolute;width:100%;bottom:clamp(16px,5vh,70px);display:grid;justify-items:center;gap:12px}
+#begin{font-size:1.08rem;min-width:236px;min-height:56px}
+#itinerary{color:#d3e2e6;font-size:.85rem;letter-spacing:.02em}
+#resetProgress{border:0;background:none;text-decoration:underline;text-underline-offset:4px;color:#c0d4dd;font-size:.8rem;padding:.25em}
+#game{position:relative;min-height:100svh;isolation:isolate;background:linear-gradient(160deg,#05112470,transparent 62%,#04101e82)}
+#game[data-act="1"]{--sky:#191f3a;--horizon:#68648b;--cliff:#292e4d;--halo:#9e819a}
+#game[data-act="2"]{--sky:#102744;--horizon:#cd926e;--cliff:#3b4055;--halo:#f6b66c}
+#landscape{z-index:-1;position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse at 34% 57%,var(--halo) 0%,transparent 42%),linear-gradient(#071425 0%,var(--sky) 19%,var(--horizon) 72%,#112941)}
+#landscape svg{height:100%;width:100%;display:block}
+header,#fly{max-width:1510px;margin:auto;width:92%}
+header,.tools,.brand,.wingstats,.kitTop,.actions{display:flex;align-items:center;justify-content:space-between}
+header{height:76px;border-bottom:1px solid #c3dfdc33}
+.brand{background:none;border:0;padding:0;gap:9px;letter-spacing:-.045em;font-size:1.76rem}
+.brand svg{width:38px;color:var(--gold)}
+.brand:hover:not(:disabled){background:none;color:#fff7df}
+.tools{gap:10px;font-size:.86rem}
+.tools button,.actions button{background:#0c243666;min-height:40px}
+#count{margin-left:.38em;color:var(--gold);font-variant-numeric:tabular-nums}
+#fly{display:grid;grid-template-columns:minmax(0,1fr) clamp(284px,25vw,352px);gap:clamp(18px,3vw,55px);align-items:center;min-height:calc(100svh - 76px);padding:24px 0 34px}
+#stage{text-align:center;min-width:0}
+.heading{text-shadow:0 2px 8px #061526}
+#chap{font-size:clamp(2.1rem,3.5vw,3.9rem);letter-spacing:-.04em;margin:.14em 0 .18em}
+#chap:focus{outline:none}#chap:focus-visible{text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:1px}
+#story{font:italic clamp(1rem,1.33vw,1.3rem)/1.45 Georgia,serif;color:#f7ecda;max-width:38em;margin:auto;text-wrap:balance}
+.wingstats{margin:clamp(16px,3.3vh,42px) auto 12px;max-width:min(76%,690px);gap:16px;text-shadow:0 1px 5px #071627}
+.wingstats>div:not(#distance){display:flex;align-items:center;gap:14px}
+.wingstats>div:last-child{flex-direction:row-reverse}
+.wingstats b{font:normal 2.6rem/1 Georgia,serif;min-width:1.15em}
+.wingstats small{color:#dde8e7;font-size:.67rem;letter-spacing:.13em}
+#distance{flex:1;max-width:240px}
+#balance{font-size:.95rem;font-weight:650}
+#meter{height:3px;background:#cadfcc66;margin:9px 0;position:relative}
+#meter:after{content:'';position:absolute;height:13px;top:-5px;left:50%;border-left:1px solid #e9eeed}
+#needle{position:absolute;background:var(--gold);border:2px solid #463925;width:12px;height:12px;top:-4.5px;transform:translateX(-50%) rotate(45deg);transition:left .32s;z-index:1}
+#wind{font-size:.85rem;color:#e0f2f1}
+#sky{margin:0 auto 24px;max-width:min(100%,118vh);position:relative}
+#moth{position:relative;transition:transform .36s cubic-bezier(.27,1.38,.7,1)}
+#art{width:100%;display:block;overflow:visible;filter:drop-shadow(0 14px 16px #03152680)}
+#ruleNote{color:#e2ebe8;text-wrap:balance;text-shadow:0 2px 4px #021326;font-size:.9rem}
+.pin{position:absolute;transform:translate(-50%,-50%);padding:0;border:2px dashed #ecd7a6b8;border-radius:50%;width:11%;aspect-ratio:1;background:#092034e0;display:grid;place-items:center;color:#e7ca96;box-shadow:0 0 0 4px #0718224a}
+.pin:active:not(:disabled){transform:translate(-50%,-50%) scale(.96)}
+.pin:not(.filled):not(.sealed):before{content:'+';font:300 clamp(1.6rem,3.2vw,3.4rem)/1 Georgia,serif}
+.pin.filled{border:1px solid #edddbc70}
+.pin svg{width:89%;height:89%;pointer-events:none}
+.pin .factor{position:absolute;top:90%;left:50%;transform:translateX(-50%);background:#0b1e2e;white-space:nowrap;border:1px solid #759995;border-radius:20px;padding:2px 8px;color:var(--ivory);font-size:clamp(.68rem,1.06vw,.9rem);line-height:1.18;font-weight:600;pointer-events:none}
+.pin.hot{box-shadow:0 0 20px #e0ad47b5;border:2px solid var(--gold)}
+.pin.cold .factor{background:#b7e4fb;color:#09273c}
+.pin.ok{border-color:var(--mint);color:var(--mint)}
+.pin.invalid .factor{background:#ffccb4;color:#48161a}
+.pin.pick{outline:3px solid var(--gold);outline-offset:3px}
+.pin.pick:focus-visible{outline-color:white;box-shadow:0 0 0 4px #f4ba52}
+.pin:disabled{opacity:1}
+.pin.fixed:after{content:'◆';position:absolute;right:0;top:-5%;color:#ffcf7e;font-size:clamp(.7rem,1.3vw,1rem);background:#19323e;border:1px solid #ffcf7e;border-radius:100%;width:1.55em;line-height:1.5em}
+.pin.sealed{box-shadow:none;border:1px dashed #ccc2ae77;background:repeating-linear-gradient(45deg,#102731dd 0 5px,#173942e6 5px 10px);color:#afbcc1}
+.pin.sealed:before{content:'×';font:normal clamp(1.3rem,2.9vw,3.5rem)/1 Georgia,serif}
+#kit{border-radius:19px;border:1px solid #a3c1be6b;background:linear-gradient(160deg,#102f41f5,#081c2def);box-shadow:inset 0 0 0 4px #0c223285,0 20px 40px #010a1855;padding:clamp(17px,1.9vw,30px);position:relative}
+.kitTop{padding-bottom:15px;margin-bottom:16px;border-bottom:1px dashed #97bdc152}
+.kitTop .kicker{font-size:.79rem}
+#moves{font-size:.82rem;color:#c5dade}
+#tray{display:grid;gap:9px}
+.piece{display:flex;align-items:center;gap:12px;text-align:left;padding:8px 12px;background:#091f30c7;border-radius:10px}
+.piece svg{width:46px;flex-shrink:0}
+.piece strong{display:block;font-size:1rem;line-height:1.35}
+.piece span{color:var(--faded);font-size:.8rem}
+.piece[aria-pressed=true]{background:#3e3c2a;border-color:#efc576;box-shadow:inset 0 0 0 1px #efc576}
+.piece[aria-pressed=true] strong{color:#ffda93}
+#callout{min-height:126px;padding:17px 0 14px}
+#message{font-size:.88rem;color:#c5d8dd;margin-top:6px;line-height:1.45}
+#status{font-weight:600;line-height:1.35}
+.ready #status{color:var(--mint)}
+.actions{font-size:.86rem;gap:7px}
+.actions button{flex:1;padding:.62em .34em}
+#launch{width:100%;margin-top:12px}
+#saveState{text-align:center;font-size:.75rem;color:#a8c3cd;margin:11px 0 -3px}
+dialog{width:min(490px,94vw);max-width:none;max-height:91svh;overflow:auto;background:#0e283a;color:var(--ivory);padding:clamp(20px,3vw,34px);border:1px solid #a7c5b9a8;box-shadow:0 26px 100px #0009;border-radius:18px}
+dialog::backdrop{background:#03101dda;backdrop-filter:blur(6px)}
+dialog h2{font-size:1.95rem;letter-spacing:-.025em;margin:6px 0 14px}
+dialog li,dialog p{color:#d8e5e4;margin:0 0 12px;font-size:.96rem}
+dialog ol{padding-left:1.3rem}dialog li::marker{color:var(--gold)}
+dialog .fine{font-size:.85rem;color:#bcd3d7}
+dialog button{margin-top:6px}
+#map{width:min(870px,94vw)}
+#mapList{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:14px 0 18px}
+#mapList h3{font-size:1.18rem;color:#ffdb96;padding:7px 0}
+#mapList button{display:flex;width:100%;text-align:left;align-items:center;gap:.55em;padding:10px;font-size:.85rem;min-height:45px}
+#mapList button span{color:#abd4d7;font-size:.75rem}
+#mapList button.done{color:#b1ebd9}
+#mapList button[aria-current=true]{border-color:var(--gold);background:#404033}
+#end{text-align:center}#journey{color:var(--mint)}.finale{margin:16px 0 12px;width:100%}
+@keyframes takeoff{0%{transform:translateY(0)}25%{transform:translateY(10px)}100%{transform:translateY(-56px) scale(.85);filter:brightness(1.3);opacity:0}}
+@keyframes arrive{from{opacity:.1;transform:translateY(9px)}}
+.arriving #moth{animation:arrive .45s}
+.flying #moth{animation:takeoff .8s forwards}.flying{pointer-events:none}
+@media(min-width:901px) and (max-height:750px){
+  header{height:60px}#fly{min-height:calc(100svh - 60px);padding:16px 0 20px}
+  .wingstats{margin:14px auto 8px}#sky{max-width:min(100%,108vh);margin-bottom:15px}
+  #kit{padding:18px}#callout{min-height:104px;padding:14px 0}
+  .piece svg{width:40px}.piece{padding:6px 10px}
+}
+@media(max-width:1100px){
+  .wingstats{max-width:88%}.wingstats>div:not(#distance){flex-direction:column;gap:3px}
+  .wingstats b{font-size:2rem}
+}
+@media(max-width:900px){
+  header,#fly{width:min(94%,760px)}header{height:62px}
+  #fly{min-height:0;display:block;padding:18px 0 26px}
+  #sky{max-width:min(100%,76vh);margin-bottom:15px}
+  .wingstats{margin:15px auto 7px}
+  #kit{padding:16px;margin:14px auto 0;max-width:632px}
+  .kitTop{display:none}#tray{display:flex;gap:7px;justify-content:center}
+  .piece{flex:1;max-width:192px;padding:7px 8px;gap:7px;justify-content:center}
+  .piece svg{width:38px}.piece strong{font-size:.88rem}
+  #callout{min-height:0;text-align:center;padding:12px 0}
+  #status{font-size:.94rem}#message{font-size:.84rem;margin-top:3px}
+  #ruleNote{font-size:.82rem}.actions{font-size:.85rem}
+  #launch{margin-top:9px;min-height:45px;padding:.55em 1em}
+  .tools{gap:6px}.tools button{padding:.6em .7em}
+}
 @media(max-width:700px){
-  .pin{width:min(13.5%,76px)}
+  #intro{min-height:550px}#cover{width:115vw;top:50%}#mast{top:10%}#welcome{bottom:10%}
+  #title{font-size:clamp(54px,14vw,88px)}
+  #mast p{padding:4px 24px;font-size:1.06rem;text-wrap:balance}
+  .pin{width:13.5%}.pin .factor{font-size:clamp(.62rem,2.5vw,.78rem);padding:1px 4px}
   .pin:nth-child(1){left:9%!important}.pin:nth-child(2){left:23.75%!important}
   .pin:nth-child(3){left:38.5%!important}.pin:nth-child(4){left:61.5%!important}
   .pin:nth-child(5){left:76.25%!important}.pin:nth-child(6){left:91%!important}
-  .pin .factor{font-size:clamp(.66rem,2.8vw,.81rem);padding:.04em .26em}
-  .group button,.group select,.actions button{min-height:44px}
-  .actions .go{padding-inline:.85em}
-  #sky{margin-bottom:14px}
+  #mapList{display:block}#mapList h3{margin-top:12px}
+  .brand{font-size:1.38rem}.brand svg{display:none}
+  .tools{font-size:.79rem}
+  .piece{flex-direction:column;gap:1px;text-align:center;padding:6px 1px}
+  .piece svg{width:34px}.piece span{font-size:.74rem}
+  .wingstats{max-width:97%;gap:10px}.wingstats small{font-size:.62rem}
+  #distance{max-width:38%}#balance{font-size:.8rem}#wind{font-size:.74rem}#ruleNote{padding-inline:5%}
 }
-@media(max-width:510px){
-  .pin.hot .factor,.pin.cold .factor,.pin.invalid .factor{white-space:normal;line-height:1.08;width:96%;bottom:-50%}
-  .wingstats{align-items:baseline}
-  .wingstats>div:not(#distance){display:flex;flex-direction:column;align-items:center}
-  .wingstats b{order:1}
-  header{justify-content:space-between}
+@media(max-width:530px){
+  #kit{padding:11px}#count{display:none}.tools button{padding:.53em .56em}
+  .pin.hot .factor,.pin.cold .factor,.pin.invalid .factor{width:96%;white-space:normal;line-height:1.06;padding:1px}
+  .pin{box-shadow:none}.pin.fixed:after{top:-18%;right:-10%}
+  #sky{margin-bottom:20px}#chap{font-size:1.85rem}
+  #story{font-size:.97rem}.piece strong{font-size:.78rem}
+  #fly{padding-top:12px}#saveState{font-size:.71rem}
+  .kicker{font-size:.63rem}
 }
-@media(max-width:370px){
-  main{padding-inline:8px}
-  header .group{flex:1;justify-content:space-between}
-  .piece strong{font-size:.77rem}
+@media(max-width:365px){header{flex-wrap:wrap;justify-content:center;gap:5px;height:auto;padding:8px 0}.tools{width:100%}.tools button{flex:1;padding-inline:.25em}.brand svg{display:block;width:29px}.piece strong{font-size:.72rem}}
+@media(max-height:620px) and (min-width:701px){#title{font-size:58px}#cover{width:132vh}#mast{top:12px}#welcome{bottom:12px;gap:5px}}
+@media(min-width:701px){
+  #cover{width:min(104vw,143vh);top:55.5%}
+  #mast{top:3.25vh}
+  #title{font-size:clamp(55px,min(11vh,12vw),132px)}
+  #welcome{bottom:3.7vh}
 }
-@media(max-height:680px) and (min-width:701px){
-  #intro{padding-block:10px}
-  #intro img{width:min(80vh,90%)}
-  #intro h1{font-size:3.6rem}
-  #sky{max-width:min(88%,max(460px,85vh))}
-  #notes{margin-top:8px}
+@media(max-width:700px) and (max-height:680px){
+  #mast{top:5%}#cover{width:min(112vw,104vh);top:51%}
+  #title{font-size:50px}#welcome{bottom:4%;gap:6px}
 }
+#game[data-act="2"] #distance{background:#081c355e;border-radius:12px;padding:6px 10px}
+#landscape svg{opacity:.86}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head>
 <body>
-<section id="intro">
-<div class="label">Five crossings &nbsp; · &nbsp; A puzzle prototype</div>
-<h1>Hemlight</h1>
-<img id="cover" alt="A village stitched to the wings of a silk moth above a moonlit mountain pass. Concept artwork.">
-<p>Keep the windows warm and the wings level.<br>There’s a whole village to carry home.</p>
-<button class="go" id="begin">Begin the crossing</button><span class="sub">Single player &nbsp; · &nbsp; No timer &nbsp; · &nbsp; Play offline</span>
+<section id="intro" aria-labelledby="title">
+  <img id="cover" alt="An embroidered moth carrying a lantern-lit village across a dark mountain pass.">
+  <div id="mast"><span class="kicker ornament">A winter journey</span>
+    <h1 id="title">Hemlight</h1><p>Keep the windows warm and the wings level.</p>
+  </div>
+  <div id="welcome">
+    <button class="go" id="begin">Begin the journey</button>
+    <div id="itinerary">3 chapters &nbsp; · &nbsp; 15 crossings &nbsp; · &nbsp; No timer</div>
+    <button id="resetProgress" hidden>Erase progress</button>
+  </div>
 </section>
 <main hidden id="game">
-<header><button class="brand" id="home" aria-label="Hemlight title screen">Hemlight</button>
-<div class="group"><select id="picker" aria-label="Select a crossing"></select><button id="sound" aria-pressed="false">Sound off</button><button id="rules">How to play</button></div></header>
-<div id="fly"><div class="row"><div><small id="step"></small><h2 id="chap" tabindex="-1" aria-describedby="step story"></h2></div><p class="introline" id="story"></p></div>
-<div class="wingstats"><div><small>Left wing</small> <b id="lw">0</b></div><div id="distance"><div id="balance"></div><div id="meter"><i id="needle"></i></div><div id="wind"></div></div><div><b id="rw">0</b> <small>Right wing</small></div></div>
-<div id="sky"><div id="moth">
-<svg id="art" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1100 432" aria-hidden="true">
+  <div id="landscape" aria-hidden="true"><svg viewBox="0 0 1600 960" preserveAspectRatio="none" aria-hidden="true"><defs><path id="pine" d="M0 0L-11 31L-5 29L-16 49L-8 46L-22 67L-12 65L-28 91L-3 85L-3 100H3V85L28 91L12 65L22 67L8 46L16 49L5 29L11 31Z"/><pattern id="constellation" width="380" height="281" patternUnits="userSpaceOnUse"><circle cx="124" cy="218" r="0.8" opacity="0.31" fill="#ffefcd"/><circle cx="173" cy="42" r="1.6" opacity="0.36" fill="#ffefcd"/><circle cx="72" cy="141" r="0.8" opacity="0.13" fill="#ffefcd"/><circle cx="281" cy="39" r="1.2" opacity="0.69" fill="#ffefcd"/><circle cx="361" cy="145" r="0.9" opacity="0.38" fill="#ffefcd"/><circle cx="378" cy="151" r="0.5" opacity="0.22" fill="#ffefcd"/><circle cx="152" cy="201" r="1.4" opacity="0.30" fill="#ffefcd"/><circle cx="69" cy="91" r="1.2" opacity="0.35" fill="#ffefcd"/><circle cx="266" cy="155" r="1.1" opacity="0.72" fill="#ffefcd"/><circle cx="188" cy="29" r="1.2" opacity="0.19" fill="#ffefcd"/><circle cx="249" cy="266" r="1.1" opacity="0.15" fill="#ffefcd"/><circle cx="21" cy="262" r="1.2" opacity="0.54" fill="#ffefcd"/><circle cx="247" cy="188" r="1.1" opacity="0.45" fill="#ffefcd"/><circle cx="370" cy="9" r="0.6" opacity="0.42" fill="#ffefcd"/><circle cx="239" cy="146" r="1.7" opacity="0.58" fill="#ffefcd"/><circle cx="22" cy="1" r="1.0" opacity="0.66" fill="#ffefcd"/><circle cx="188" cy="194" r="0.9" opacity="0.56" fill="#ffefcd"/><circle cx="52" cy="119" r="0.6" opacity="0.20" fill="#ffefcd"/><circle cx="297" cy="11" r="1.3" opacity="0.69" fill="#ffefcd"/><circle cx="89" cy="6" r="1.2" opacity="0.61" fill="#ffefcd"/><circle cx="249" cy="184" r="1.1" opacity="0.24" fill="#ffefcd"/><circle cx="215" cy="272" r="1.4" opacity="0.50" fill="#ffefcd"/><circle cx="155" cy="159" r="1.7" opacity="0.53" fill="#ffefcd"/><circle cx="209" cy="148" r="0.5" opacity="0.13" fill="#ffefcd"/><circle cx="47" cy="7" r="0.6" opacity="0.28" fill="#ffefcd"/><circle cx="154" cy="48" r="0.6" opacity="0.61" fill="#ffefcd"/><circle cx="81" cy="36" r="0.9" opacity="0.21" fill="#ffefcd"/><circle cx="178" cy="271" r="0.5" opacity="0.39" fill="#ffefcd"/><circle cx="318" cy="115" r="0.7" opacity="0.73" fill="#ffefcd"/><circle cx="367" cy="280" r="0.5" opacity="0.55" fill="#ffefcd"/><circle cx="100" cy="54" r="0.8" opacity="0.70" fill="#ffefcd"/><circle cx="19" cy="132" r="1.3" opacity="0.57" fill="#ffefcd"/><circle cx="94" cy="279" r="1.1" opacity="0.45" fill="#ffefcd"/><circle cx="277" cy="177" r="1.5" opacity="0.12" fill="#ffefcd"/><circle cx="114" cy="123" r="0.8" opacity="0.69" fill="#ffefcd"/><circle cx="239" cy="103" r="0.9" opacity="0.61" fill="#ffefcd"/><circle cx="331" cy="134" r="1.6" opacity="0.42" fill="#ffefcd"/><circle cx="234" cy="214" r="1.6" opacity="0.27" fill="#ffefcd"/><circle cx="121" cy="44" r="1.1" opacity="0.60" fill="#ffefcd"/><circle cx="377" cy="76" r="0.9" opacity="0.28" fill="#ffefcd"/><circle cx="176" cy="151" r="1.1" opacity="0.18" fill="#ffefcd"/><circle cx="178" cy="121" r="1.6" opacity="0.49" fill="#ffefcd"/><circle cx="268" cy="213" r="0.6" opacity="0.29" fill="#ffefcd"/><circle cx="273" cy="103" r="0.6" opacity="0.54" fill="#ffefcd"/><circle cx="167" cy="261" r="1.3" opacity="0.61" fill="#ffefcd"/><circle cx="344" cy="99" r="0.5" opacity="0.39" fill="#ffefcd"/><circle cx="91" cy="107" r="1.0" opacity="0.52" fill="#ffefcd"/><circle cx="241" cy="5" r="0.9" opacity="0.28" fill="#ffefcd"/><circle cx="292" cy="162" r="1.2" opacity="0.15" fill="#ffefcd"/><circle cx="148" cy="246" r="0.9" opacity="0.31" fill="#ffefcd"/><circle cx="378" cy="131" r="1.0" opacity="0.15" fill="#ffefcd"/><circle cx="150" cy="67" r="0.8" opacity="0.46" fill="#ffefcd"/><circle cx="118" cy="78" r="0.4" opacity="0.72" fill="#ffefcd"/><circle cx="105" cy="91" r="0.5" opacity="0.20" fill="#ffefcd"/><path d="M46 111l1 6 5 1-5 1-1 6-1-6-5-1 5-1Z" fill="#fff5ce"/></pattern></defs><rect width="1600" height="700" fill="url(#constellation)"/><path d="M0 523L140 627L325 512L454 620L597 526L802 708L1050 501L1224 626L1410 457L1600 575V960H0Z" fill="#a3bbbf" opacity=".16"/>
+<g fill="var(--cliff)" opacity="0.43"><path d="M0 960L0 545L10 553L20 579L30 591L40 592L50 603L60 614L70 623L80 646L90 635L100 656L110 640L120 651L130 637L140 628L150 617L160 616L170 614L180 599L190 596L200 585L210 596L220 627L230 630L240 634L250 654L260 662L270 687L280 695L290 710L300 711L310 702L320 714L330 690L340 688L350 695L360 676L370 669L380 668L390 676L400 659L410 668L420 676L430 681L440 694L450 697L460 709L470 713L480 712L490 727L500 731L510 731L520 714L530 703L540 681L550 669L560 652L570 650L580 645L590 627L600 612L610 615L620 618L630 631L640 652L650 644L660 670L670 672L680 665L690 681L700 694L710 674L720 680L730 666L740 639L750 637L760 633L770 607L780 616L790 604L800 588L810 589L820 613L830 620L840 629L850 640L860 646L870 640L880 659L890 677L900 683L910 665L920 643L930 642L940 622L950 618L960 603L970 573L980 575L990 565L1000 531L1010 558L1020 570L1030 589L1040 581L1050 595L1060 613L1070 628L1080 652L1090 643L1100 660L1110 648L1120 656L1130 642L1140 630L1150 622L1160 605L1170 617L1180 605L1190 586L1200 577L1210 588L1220 618L1230 629L1240 642L1250 657L1260 673L1270 672L1280 694L1290 709L1300 708L1310 705L1320 688L1330 675L1340 649L1350 657L1360 642L1370 613L1380 595L1390 594L1400 572L1410 588L1420 587L1430 588L1440 598L1450 604L1460 605L1470 619L1480 611L1490 638L1500 622L1510 618L1520 604L1530 599L1540 600L1550 590L1560 567L1570 559L1580 558L1590 556L1600 546V960Z"/></g>
+<g fill="var(--cliff)" opacity="0.86"><path d="M0 960L0 642L10 637L20 635L30 639L40 616L50 632L60 620L70 609L80 607L90 615L100 606L110 615L120 617L130 638L140 631L150 658L160 655L170 677L180 680L190 694L200 695L210 696L220 706L230 703L240 713L250 720L260 721L270 737L280 725L290 743L300 740L310 760L320 754L330 762L340 751L350 751L360 756L370 760L380 755L390 756L400 775L410 764L420 758L430 748L440 743L450 730L460 727L470 729L480 705L490 710L500 695L510 700L520 703L530 706L540 715L550 729L560 734L570 727L580 725L590 745L600 735L610 758L620 746L630 752L640 772L650 783L660 790L670 782L680 809L690 800L700 804L710 799L720 798L730 782L740 795L750 787L760 767L770 758L780 756L790 758L800 734L810 756L820 755L830 750L840 747L850 759L860 760L870 765L880 774L890 774L900 773L910 752L920 757L930 745L940 731L950 711L960 699L970 697L980 668L990 670L1000 654L1010 673L1020 669L1030 673L1040 680L1050 684L1060 699L1070 706L1080 710L1090 727L1100 727L1110 726L1120 738L1130 733L1140 747L1150 755L1160 745L1170 758L1180 762L1190 777L1200 764L1210 774L1220 759L1230 761L1240 754L1250 753L1260 756L1270 763L1280 763L1290 747L1300 748L1310 743L1320 744L1330 714L1340 720L1350 717L1360 699L1370 691L1380 671L1390 670L1400 663L1410 647L1420 659L1430 657L1440 651L1450 648L1460 635L1470 629L1480 623L1490 616L1500 620L1510 642L1520 645L1530 639L1540 657L1550 660L1560 676L1570 686L1580 683L1590 715L1600 703V960Z"/></g>
+<g fill="#0c2238" opacity="0.92"><path d="M0 960L0 693L10 702L20 705L30 714L40 716L50 726L60 730L70 740L80 745L90 746L100 755L110 761L120 764L130 771L140 778L150 785L160 790L170 797L180 804L190 812L200 813L210 814L220 815L230 821L240 817L250 823L260 825L270 823L280 827L290 828L300 824L310 824L320 819L330 819L340 816L350 807L360 806L370 803L380 797L390 799L400 792L410 796L420 797L430 805L440 801L450 809L460 811L470 812L480 813L490 821L500 824L510 824L520 827L530 829L540 832L550 830L560 838L570 837L580 841L590 840L600 840L610 843L620 838L630 832L640 832L650 826L660 821L670 822L680 814L690 812L700 812L710 814L720 812L730 816L740 821L750 825L760 827L770 829L780 835L790 841L800 844L810 838L820 835L830 827L840 825L850 826L860 816L870 815L880 809L890 812L900 806L910 807L920 807L930 809L940 805L950 804L960 810L970 810L980 808L990 807L1000 807L1010 806L1020 803L1030 806L1040 804L1050 800L1060 796L1070 798L1080 791L1090 794L1100 789L1110 791L1120 791L1130 787L1140 788L1150 781L1160 780L1170 779L1180 781L1190 778L1200 778L1210 772L1220 773L1230 770L1240 772L1250 765L1260 767L1270 766L1280 757L1290 757L1300 757L1310 752L1320 748L1330 752L1340 745L1350 747L1360 742L1370 736L1380 740L1390 737L1400 734L1410 724L1420 723L1430 716L1440 711L1450 707L1460 702L1470 700L1480 696L1490 686L1500 686L1510 687L1520 689L1530 695L1540 698L1550 702L1560 705L1570 713L1580 713L1590 718L1600 721V960Z"/><use xlink:href="#pine" transform="translate(0 682) scale(0.14)"/><use xlink:href="#pine" transform="translate(10 676) scale(0.32)"/><use xlink:href="#pine" transform="translate(20 692) scale(0.17)"/><use xlink:href="#pine" transform="translate(30 688) scale(0.32)"/><use xlink:href="#pine" transform="translate(40 704) scale(0.15)"/><use xlink:href="#pine" transform="translate(50 707) scale(0.24)"/><use xlink:href="#pine" transform="translate(60 713) scale(0.21)"/><use xlink:href="#pine" transform="translate(70 720) scale(0.26)"/><use xlink:href="#pine" transform="translate(80 728) scale(0.22)"/><use xlink:href="#pine" transform="translate(90 734) scale(0.15)"/><use xlink:href="#pine" transform="translate(110 736) scale(0.32)"/><use xlink:href="#pine" transform="translate(120 738) scale(0.32)"/><use xlink:href="#pine" transform="translate(130 749) scale(0.28)"/><use xlink:href="#pine" transform="translate(140 752) scale(0.32)"/><use xlink:href="#pine" transform="translate(150 767) scale(0.22)"/><use xlink:href="#pine" transform="translate(160 770) scale(0.25)"/><use xlink:href="#pine" transform="translate(170 775) scale(0.27)"/><use xlink:href="#pine" transform="translate(180 791) scale(0.16)"/><use xlink:href="#pine" transform="translate(190 793) scale(0.24)"/><use xlink:href="#pine" transform="translate(200 802) scale(0.14)"/><use xlink:href="#pine" transform="translate(210 794) scale(0.25)"/><use xlink:href="#pine" transform="translate(220 790) scale(0.31)"/><use xlink:href="#pine" transform="translate(250 812) scale(0.13)"/><use xlink:href="#pine" transform="translate(260 805) scale(0.25)"/><use xlink:href="#pine" transform="translate(270 806) scale(0.22)"/><use xlink:href="#pine" transform="translate(280 811) scale(0.20)"/><use xlink:href="#pine" transform="translate(300 805) scale(0.23)"/><use xlink:href="#pine" transform="translate(310 797) scale(0.34)"/><use xlink:href="#pine" transform="translate(320 806) scale(0.17)"/><use xlink:href="#pine" transform="translate(330 804) scale(0.19)"/><use xlink:href="#pine" transform="translate(350 794) scale(0.16)"/><use xlink:href="#pine" transform="translate(360 788) scale(0.22)"/><use xlink:href="#pine" transform="translate(370 778) scale(0.32)"/><use xlink:href="#pine" transform="translate(380 771) scale(0.32)"/><use xlink:href="#pine" transform="translate(390 776) scale(0.29)"/><use xlink:href="#pine" transform="translate(400 768) scale(0.31)"/><use xlink:href="#pine" transform="translate(410 784) scale(0.15)"/><use xlink:href="#pine" transform="translate(420 779) scale(0.22)"/><use xlink:href="#pine" transform="translate(440 781) scale(0.25)"/><use xlink:href="#pine" transform="translate(450 788) scale(0.27)"/><use xlink:href="#pine" transform="translate(460 800) scale(0.14)"/><use xlink:href="#pine" transform="translate(470 786) scale(0.32)"/><use xlink:href="#pine" transform="translate(480 792) scale(0.26)"/><use xlink:href="#pine" transform="translate(490 795) scale(0.32)"/><use xlink:href="#pine" transform="translate(500 806) scale(0.22)"/><use xlink:href="#pine" transform="translate(510 812) scale(0.16)"/><use xlink:href="#pine" transform="translate(530 803) scale(0.32)"/><use xlink:href="#pine" transform="translate(540 819) scale(0.17)"/><use xlink:href="#pine" transform="translate(550 811) scale(0.23)"/><use xlink:href="#pine" transform="translate(570 815) scale(0.28)"/><use xlink:href="#pine" transform="translate(590 817) scale(0.29)"/><use xlink:href="#pine" transform="translate(600 828) scale(0.14)"/><use xlink:href="#pine" transform="translate(620 822) scale(0.20)"/><use xlink:href="#pine" transform="translate(650 816) scale(0.13)"/><use xlink:href="#pine" transform="translate(660 805) scale(0.20)"/><use xlink:href="#pine" transform="translate(670 800) scale(0.28)"/><use xlink:href="#pine" transform="translate(680 797) scale(0.22)"/><use xlink:href="#pine" transform="translate(690 792) scale(0.25)"/><use xlink:href="#pine" transform="translate(700 794) scale(0.22)"/><use xlink:href="#pine" transform="translate(710 794) scale(0.25)"/><use xlink:href="#pine" transform="translate(720 788) scale(0.30)"/><use xlink:href="#pine" transform="translate(730 794) scale(0.27)"/><use xlink:href="#pine" transform="translate(740 803) scale(0.23)"/><use xlink:href="#pine" transform="translate(750 801) scale(0.30)"/><use xlink:href="#pine" transform="translate(770 818) scale(0.13)"/><use xlink:href="#pine" transform="translate(780 808) scale(0.33)"/><use xlink:href="#pine" transform="translate(790 823) scale(0.22)"/><use xlink:href="#pine" transform="translate(800 833) scale(0.13)"/><use xlink:href="#pine" transform="translate(820 821) scale(0.17)"/><use xlink:href="#pine" transform="translate(830 817) scale(0.13)"/><use xlink:href="#pine" transform="translate(840 803) scale(0.27)"/><use xlink:href="#pine" transform="translate(850 810) scale(0.20)"/><use xlink:href="#pine" transform="translate(860 790) scale(0.32)"/><use xlink:href="#pine" transform="translate(870 798) scale(0.22)"/><use xlink:href="#pine" transform="translate(880 788) scale(0.26)"/><use xlink:href="#pine" transform="translate(890 787) scale(0.31)"/><use xlink:href="#pine" transform="translate(900 789) scale(0.22)"/><use xlink:href="#pine" transform="translate(910 792) scale(0.19)"/><use xlink:href="#pine" transform="translate(920 781) scale(0.33)"/><use xlink:href="#pine" transform="translate(930 784) scale(0.31)"/><use xlink:href="#pine" transform="translate(940 788) scale(0.21)"/><use xlink:href="#pine" transform="translate(960 789) scale(0.26)"/><use xlink:href="#pine" transform="translate(970 789) scale(0.27)"/><use xlink:href="#pine" transform="translate(980 785) scale(0.28)"/><use xlink:href="#pine" transform="translate(990 792) scale(0.18)"/><use xlink:href="#pine" transform="translate(1000 792) scale(0.18)"/><use xlink:href="#pine" transform="translate(1010 793) scale(0.16)"/><use xlink:href="#pine" transform="translate(1020 786) scale(0.21)"/><use xlink:href="#pine" transform="translate(1050 781) scale(0.24)"/><use xlink:href="#pine" transform="translate(1060 777) scale(0.24)"/><use xlink:href="#pine" transform="translate(1070 780) scale(0.22)"/><use xlink:href="#pine" transform="translate(1090 777) scale(0.21)"/><use xlink:href="#pine" transform="translate(1100 770) scale(0.23)"/><use xlink:href="#pine" transform="translate(1110 767) scale(0.30)"/><use xlink:href="#pine" transform="translate(1120 773) scale(0.22)"/><use xlink:href="#pine" transform="translate(1130 773) scale(0.18)"/><use xlink:href="#pine" transform="translate(1150 764) scale(0.22)"/><use xlink:href="#pine" transform="translate(1160 768) scale(0.14)"/><use xlink:href="#pine" transform="translate(1170 766) scale(0.17)"/><use xlink:href="#pine" transform="translate(1190 757) scale(0.27)"/><use xlink:href="#pine" transform="translate(1200 754) scale(0.30)"/><use xlink:href="#pine" transform="translate(1240 746) scale(0.32)"/><use xlink:href="#pine" transform="translate(1250 751) scale(0.17)"/><use xlink:href="#pine" transform="translate(1260 752) scale(0.18)"/><use xlink:href="#pine" transform="translate(1270 750) scale(0.20)"/><use xlink:href="#pine" transform="translate(1280 731) scale(0.33)"/><use xlink:href="#pine" transform="translate(1290 742) scale(0.19)"/><use xlink:href="#pine" transform="translate(1300 739) scale(0.23)"/><use xlink:href="#pine" transform="translate(1310 733) scale(0.24)"/><use xlink:href="#pine" transform="translate(1320 734) scale(0.17)"/><use xlink:href="#pine" transform="translate(1330 731) scale(0.27)"/><use xlink:href="#pine" transform="translate(1350 723) scale(0.30)"/><use xlink:href="#pine" transform="translate(1360 732) scale(0.13)"/><use xlink:href="#pine" transform="translate(1370 725) scale(0.14)"/><use xlink:href="#pine" transform="translate(1380 726) scale(0.17)"/><use xlink:href="#pine" transform="translate(1390 710) scale(0.33)"/><use xlink:href="#pine" transform="translate(1400 721) scale(0.16)"/><use xlink:href="#pine" transform="translate(1410 697) scale(0.33)"/><use xlink:href="#pine" transform="translate(1420 707) scale(0.20)"/><use xlink:href="#pine" transform="translate(1430 696) scale(0.26)"/><use xlink:href="#pine" transform="translate(1440 684) scale(0.33)"/><use xlink:href="#pine" transform="translate(1450 680) scale(0.33)"/><use xlink:href="#pine" transform="translate(1460 676) scale(0.32)"/><use xlink:href="#pine" transform="translate(1470 686) scale(0.17)"/><use xlink:href="#pine" transform="translate(1480 682) scale(0.17)"/><use xlink:href="#pine" transform="translate(1490 675) scale(0.13)"/><use xlink:href="#pine" transform="translate(1500 665) scale(0.26)"/><use xlink:href="#pine" transform="translate(1510 668) scale(0.24)"/><use xlink:href="#pine" transform="translate(1520 664) scale(0.31)"/><use xlink:href="#pine" transform="translate(1530 680) scale(0.18)"/><use xlink:href="#pine" transform="translate(1540 682) scale(0.20)"/><use xlink:href="#pine" transform="translate(1560 681) scale(0.30)"/><use xlink:href="#pine" transform="translate(1590 693) scale(0.31)"/><use xlink:href="#pine" transform="translate(1600 703) scale(0.23)"/></g>
+<g fill="#071929" opacity="1"><path d="M0 960L0 806L10 810L20 809L30 813L40 812L50 818L60 822L70 821L80 823L90 828L100 826L110 832L120 838L130 841L140 849L150 852L160 853L170 862L180 863L190 866L200 873L210 876L220 878L230 882L240 878L250 884L260 885L270 881L280 886L290 891L300 889L310 894L320 894L330 899L340 901L350 901L360 904L370 905L380 909L390 912L400 918L410 916L420 915L430 910L440 912L450 905L460 904L470 906L480 903L490 901L500 902L510 894L520 890L530 890L540 886L550 881L560 879L570 873L580 870L590 867L600 867L610 871L620 876L630 878L640 881L650 889L660 889L670 897L680 898L690 907L700 907L710 910L720 916L730 914L740 919L750 925L760 924L770 928L780 934L790 935L800 940L810 934L820 934L830 934L840 931L850 927L860 923L870 927L880 920L890 921L900 916L910 913L920 907L930 901L940 891L950 886L960 876L970 871L980 868L990 862L1000 852L1010 855L1020 864L1030 870L1040 873L1050 880L1060 885L1070 888L1080 890L1090 894L1100 903L1110 897L1120 888L1130 881L1140 877L1150 868L1160 861L1170 856L1180 846L1190 840L1200 838L1210 842L1220 847L1230 848L1240 854L1250 860L1260 862L1270 870L1280 878L1290 882L1300 885L1310 882L1320 880L1330 873L1340 876L1350 869L1360 866L1370 867L1380 863L1390 857L1400 855L1410 850L1420 849L1430 849L1440 845L1450 837L1460 835L1470 832L1480 832L1490 831L1500 822L1510 817L1520 808L1530 806L1540 797L1550 791L1560 783L1570 780L1580 774L1590 763L1600 759V960Z"/><use xlink:href="#pine" transform="translate(0 739) scale(0.83)"/><use xlink:href="#pine" transform="translate(10 754) scale(0.70)"/><use xlink:href="#pine" transform="translate(20 779) scale(0.38)"/><use xlink:href="#pine" transform="translate(30 768) scale(0.56)"/><use xlink:href="#pine" transform="translate(40 777) scale(0.43)"/><use xlink:href="#pine" transform="translate(50 744) scale(0.93)"/><use xlink:href="#pine" transform="translate(60 782) scale(0.49)"/><use xlink:href="#pine" transform="translate(70 788) scale(0.41)"/><use xlink:href="#pine" transform="translate(80 774) scale(0.62)"/><use xlink:href="#pine" transform="translate(90 778) scale(0.62)"/><use xlink:href="#pine" transform="translate(110 792) scale(0.50)"/><use xlink:href="#pine" transform="translate(120 795) scale(0.54)"/><use xlink:href="#pine" transform="translate(130 811) scale(0.38)"/><use xlink:href="#pine" transform="translate(140 800) scale(0.61)"/><use xlink:href="#pine" transform="translate(150 812) scale(0.50)"/><use xlink:href="#pine" transform="translate(160 799) scale(0.67)"/><use xlink:href="#pine" transform="translate(170 786) scale(0.96)"/><use xlink:href="#pine" transform="translate(190 801) scale(0.81)"/><use xlink:href="#pine" transform="translate(200 835) scale(0.47)"/><use xlink:href="#pine" transform="translate(210 832) scale(0.55)"/><use xlink:href="#pine" transform="translate(220 850) scale(0.35)"/><use xlink:href="#pine" transform="translate(230 830) scale(0.65)"/><use xlink:href="#pine" transform="translate(250 838) scale(0.57)"/><use xlink:href="#pine" transform="translate(260 854) scale(0.39)"/><use xlink:href="#pine" transform="translate(280 820) scale(0.83)"/><use xlink:href="#pine" transform="translate(290 855) scale(0.45)"/><use xlink:href="#pine" transform="translate(300 833) scale(0.70)"/><use xlink:href="#pine" transform="translate(310 841) scale(0.66)"/><use xlink:href="#pine" transform="translate(320 846) scale(0.60)"/><use xlink:href="#pine" transform="translate(340 863) scale(0.48)"/><use xlink:href="#pine" transform="translate(350 848) scale(0.66)"/><use xlink:href="#pine" transform="translate(360 829) scale(0.94)"/><use xlink:href="#pine" transform="translate(370 861) scale(0.55)"/><use xlink:href="#pine" transform="translate(380 867) scale(0.53)"/><use xlink:href="#pine" transform="translate(390 880) scale(0.40)"/><use xlink:href="#pine" transform="translate(400 868) scale(0.62)"/><use xlink:href="#pine" transform="translate(410 858) scale(0.72)"/><use xlink:href="#pine" transform="translate(430 849) scale(0.76)"/><use xlink:href="#pine" transform="translate(440 870) scale(0.53)"/><use xlink:href="#pine" transform="translate(450 876) scale(0.36)"/><use xlink:href="#pine" transform="translate(460 832) scale(0.90)"/><use xlink:href="#pine" transform="translate(470 845) scale(0.77)"/><use xlink:href="#pine" transform="translate(490 835) scale(0.83)"/><use xlink:href="#pine" transform="translate(500 872) scale(0.37)"/><use xlink:href="#pine" transform="translate(510 852) scale(0.52)"/><use xlink:href="#pine" transform="translate(520 836) scale(0.67)"/><use xlink:href="#pine" transform="translate(530 840) scale(0.62)"/><use xlink:href="#pine" transform="translate(540 847) scale(0.49)"/><use xlink:href="#pine" transform="translate(550 808) scale(0.91)"/><use xlink:href="#pine" transform="translate(560 835) scale(0.55)"/><use xlink:href="#pine" transform="translate(570 805) scale(0.86)"/><use xlink:href="#pine" transform="translate(580 832) scale(0.48)"/><use xlink:href="#pine" transform="translate(590 828) scale(0.49)"/><use xlink:href="#pine" transform="translate(600 798) scale(0.86)"/><use xlink:href="#pine" transform="translate(610 822) scale(0.61)"/><use xlink:href="#pine" transform="translate(620 829) scale(0.59)"/><use xlink:href="#pine" transform="translate(630 846) scale(0.40)"/><use xlink:href="#pine" transform="translate(640 844) scale(0.46)"/><use xlink:href="#pine" transform="translate(650 852) scale(0.46)"/><use xlink:href="#pine" transform="translate(660 832) scale(0.72)"/><use xlink:href="#pine" transform="translate(670 838) scale(0.73)"/><use xlink:href="#pine" transform="translate(680 826) scale(0.90)"/><use xlink:href="#pine" transform="translate(690 854) scale(0.66)"/><use xlink:href="#pine" transform="translate(710 859) scale(0.63)"/><use xlink:href="#pine" transform="translate(720 854) scale(0.78)"/><use xlink:href="#pine" transform="translate(730 850) scale(0.80)"/><use xlink:href="#pine" transform="translate(740 844) scale(0.94)"/><use xlink:href="#pine" transform="translate(760 852) scale(0.90)"/><use xlink:href="#pine" transform="translate(770 884) scale(0.55)"/><use xlink:href="#pine" transform="translate(780 903) scale(0.39)"/><use xlink:href="#pine" transform="translate(790 894) scale(0.52)"/><use xlink:href="#pine" transform="translate(800 866) scale(0.92)"/><use xlink:href="#pine" transform="translate(820 874) scale(0.75)"/><use xlink:href="#pine" transform="translate(840 888) scale(0.54)"/><use xlink:href="#pine" transform="translate(850 878) scale(0.61)"/><use xlink:href="#pine" transform="translate(860 861) scale(0.78)"/><use xlink:href="#pine" transform="translate(870 860) scale(0.84)"/><use xlink:href="#pine" transform="translate(880 852) scale(0.86)"/><use xlink:href="#pine" transform="translate(890 883) scale(0.48)"/><use xlink:href="#pine" transform="translate(910 844) scale(0.87)"/><use xlink:href="#pine" transform="translate(940 818) scale(0.92)"/><use xlink:href="#pine" transform="translate(950 830) scale(0.71)"/><use xlink:href="#pine" transform="translate(960 834) scale(0.52)"/><use xlink:href="#pine" transform="translate(970 808) scale(0.78)"/><use xlink:href="#pine" transform="translate(980 820) scale(0.60)"/><use xlink:href="#pine" transform="translate(990 788) scale(0.93)"/><use xlink:href="#pine" transform="translate(1000 788) scale(0.80)"/><use xlink:href="#pine" transform="translate(1020 791) scale(0.92)"/><use xlink:href="#pine" transform="translate(1030 800) scale(0.87)"/><use xlink:href="#pine" transform="translate(1040 802) scale(0.89)"/><use xlink:href="#pine" transform="translate(1050 823) scale(0.71)"/><use xlink:href="#pine" transform="translate(1060 818) scale(0.84)"/><use xlink:href="#pine" transform="translate(1070 858) scale(0.38)"/><use xlink:href="#pine" transform="translate(1080 827) scale(0.79)"/><use xlink:href="#pine" transform="translate(1100 867) scale(0.45)"/><use xlink:href="#pine" transform="translate(1110 834) scale(0.79)"/><use xlink:href="#pine" transform="translate(1120 854) scale(0.42)"/><use xlink:href="#pine" transform="translate(1130 849) scale(0.40)"/><use xlink:href="#pine" transform="translate(1140 844) scale(0.41)"/><use xlink:href="#pine" transform="translate(1160 799) scale(0.77)"/><use xlink:href="#pine" transform="translate(1170 809) scale(0.59)"/><use xlink:href="#pine" transform="translate(1180 790) scale(0.70)"/><use xlink:href="#pine" transform="translate(1190 785) scale(0.68)"/><use xlink:href="#pine" transform="translate(1220 782) scale(0.81)"/><use xlink:href="#pine" transform="translate(1230 772) scale(0.95)"/><use xlink:href="#pine" transform="translate(1240 817) scale(0.46)"/><use xlink:href="#pine" transform="translate(1250 792) scale(0.85)"/><use xlink:href="#pine" transform="translate(1260 798) scale(0.80)"/><use xlink:href="#pine" transform="translate(1270 795) scale(0.94)"/><use xlink:href="#pine" transform="translate(1280 804) scale(0.93)"/><use xlink:href="#pine" transform="translate(1290 819) scale(0.79)"/><use xlink:href="#pine" transform="translate(1310 835) scale(0.58)"/><use xlink:href="#pine" transform="translate(1320 812) scale(0.85)"/><use xlink:href="#pine" transform="translate(1340 823) scale(0.66)"/><use xlink:href="#pine" transform="translate(1350 828) scale(0.51)"/><use xlink:href="#pine" transform="translate(1360 807) scale(0.74)"/><use xlink:href="#pine" transform="translate(1370 797) scale(0.87)"/><use xlink:href="#pine" transform="translate(1380 807) scale(0.70)"/><use xlink:href="#pine" transform="translate(1390 808) scale(0.61)"/><use xlink:href="#pine" transform="translate(1410 808) scale(0.52)"/><use xlink:href="#pine" transform="translate(1420 774) scale(0.94)"/><use xlink:href="#pine" transform="translate(1430 792) scale(0.72)"/><use xlink:href="#pine" transform="translate(1460 768) scale(0.84)"/><use xlink:href="#pine" transform="translate(1470 798) scale(0.42)"/><use xlink:href="#pine" transform="translate(1480 766) scale(0.82)"/><use xlink:href="#pine" transform="translate(1490 771) scale(0.75)"/><use xlink:href="#pine" transform="translate(1510 769) scale(0.60)"/><use xlink:href="#pine" transform="translate(1520 762) scale(0.57)"/><use xlink:href="#pine" transform="translate(1530 742) scale(0.80)"/><use xlink:href="#pine" transform="translate(1540 744) scale(0.66)"/><use xlink:href="#pine" transform="translate(1550 738) scale(0.66)"/><use xlink:href="#pine" transform="translate(1560 727) scale(0.70)"/><use xlink:href="#pine" transform="translate(1590 725) scale(0.47)"/><use xlink:href="#pine" transform="translate(1600 729) scale(0.37)"/></g></svg></div>
+  <header>
+    <button class="brand" id="home" aria-label="Hemlight title screen"><svg viewBox="0 0 66 40" aria-hidden="true"><path d="M32 17C22 4 6 4 2 6C5 23 11 24 19 24Q12 32 24 36Q31 34 32 20M34 17Q45 1 64 6Q61 25 47 24Q54 32 42 36Q35 34 34 20M31 14L26 4M35 14L40 4" stroke="currentColor" stroke-width="2" fill="none"/><path fill="currentColor" d="M29 19L10 10L21 21L14 17L25 32ZM37 19L56 10L45 21L52 17L41 32Z"/></svg>Hemlight</button>
+    <div class="tools">
+      <button id="mapOpen">Route <span id="count"></span></button>
+      <select id="picker" aria-label="Jump to crossing" hidden></select>
+      <button id="sound" aria-pressed="false">Sound off</button>
+      <button id="rules">How to play</button>
+    </div>
+  </header>
+  <div id="fly">
+    <section id="stage" aria-label="Wing balance">
+      <div class="heading"><div class="kicker" id="step"></div>
+      <h2 id="chap" tabindex="-1" aria-describedby="step story"></h2><p id="story"></p></div>
+      <div class="wingstats">
+        <div><small>Left wing</small><b id="lw">0</b></div>
+        <div id="distance"><strong id="balance"></strong><div id="meter"><i id="needle"></i></div><div id="wind"></div></div>
+        <div><small>Right wing</small><b id="rw">0</b></div>
+      </div>
+      <div id="sky"><div id="moth"><svg id="art" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1100 432" aria-hidden="true">
 <defs>
 <linearGradient id="deep" x2=".2" y2="1"><stop stop-color="#227779"/><stop offset=".53" stop-color="#105459"/><stop offset="1" stop-color="#082c42"/></linearGradient>
 <linearGradient id="blue" x1="0" y1="0" x2=".8" y2=".75"><stop stop-color="#31928b"/><stop offset="1" stop-color="#124455"/></linearGradient>
@@ -112,21 +249,50 @@ dialog{padding:26px;max-width:min(490px,92vw);background:#102b3b;border-radius:1
 <ellipse cx="550" cy="124" rx="46" ry="36" fill="url(#fluff)"/><g fill="#0d2634"><ellipse cx="516" cy="118" rx="11" ry="15"/><ellipse cx="584" cy="118" rx="11" ry="15"/></g>
 <g fill="#fff2ca"><circle cx="519" cy="114" r="4"/><circle cx="581" cy="114" r="4"/></g><path d="M536 138L550 126L564 138L550 160Z" fill="#1d5c5d"/>
 <path d="M522 178L550 192L578 178M531 195L550 207L569 195" stroke="#c18e52" opacity=".65" stroke-width="3" fill="none"/>
-</svg>
-<div id="slots"></div></div></div>
-<div id="status" role="status"></div><div id="tray" class="tray"></div>
-<p class="sub" id="message" aria-live="polite"></p>
-<div class="actions"><button id="undo">Undo</button><button id="reset">Reset</button><button id="hint">Hint</button><button class="go" disabled id="launch">Take flight</button></div>
-<p id="notes">Each wing adds up <b>weight × distance</b>. Keep cottages beside a kiln on their own wing. Bells belong on ×3 tips. Select an occupied spot to move or swap it. Select it again to return the piece.</p>
-</div></main>
-<dialog id="help" aria-labelledby="help-title"><div class="label">The stitcher's guide</div><h2 id="help-title">Help Luma lift off</h2><ol>
-<li>Choose a building, then a round spot. Place every building in the tray. Select two occupied spots to swap, or the same one twice to remove it.</li>
-<li>Each cottage weighs 1 and needs a kiln directly next to it on the same wing. A kiln weighs 2 and warms both neighbors. A bell weighs 1 and must sit on a ×3 tip.</li>
-<li>Distance multiplies weight. A kiln at ×2 adds 4. Add the marked wind to the right wing. The two totals must match.</li>
-<li>Choose <b>Take flight</b> when all the windows are warm and Luma is level.</li></ol>
-<p class="sub">Use Tab and Enter or press 1–6 for spots from left to right. C, K and B select buildings. Z undoes a move. Escape clears the selection. There is no time limit or penalty.</p>
-<button id="ok" class="go">Back to the wings</button></dialog>
-<dialog id="end" aria-labelledby="end-title"><small>Five crossings complete</small><h2 id="end-title">The valley is awake.</h2><p>On the far side of the pass, Luma folds her wings. For the first time all winter, someone rings the bell from the ground.</p><p id="journey"></p><button id="again" class="go">Play again</button> <button id="stay">View the village</button></dialog>
+</svg><div id="slots"></div></div></div>
+      <div id="ruleNote"></div>
+    </section>
+    <section id="kit" aria-label="Building tray">
+      <div class="kitTop"><span class="kicker">Cargo</span><span id="moves"></span></div>
+      <div id="tray"></div>
+      <div id="callout"><div id="status" role="status"></div><p id="message" aria-live="polite"></p></div>
+      <div class="actions"><button id="undo">Undo</button><button id="reset">Reset</button><button id="hint">Hint</button></div>
+      <button class="go" disabled id="launch">Take flight</button>
+      <div id="saveState"></div>
+    </section>
+  </div>
+</main>
+<dialog id="map" aria-labelledby="mapTitle"><div class="kicker">Luma’s flight</div><h2 id="mapTitle">Route across the pass</h2>
+  <div id="mapList"></div>
+  <p class="fine">Choose any crossing. Switching to another board keeps your completed crossings and resets the one you leave.</p>
+  <button id="mapClose" class="go">Back to the wings</button>
+</dialog>
+<dialog id="confirmReset" aria-labelledby="confirmTitle"><div class="kicker">A fresh start</div><h2 id="confirmTitle">Erase this journey?</h2>
+  <p>This clears the current board and every completed crossing on this device. You can’t undo it.</p>
+  <button id="keep" class="go">Keep playing</button> <button id="forget">Erase progress</button>
+</dialog>
+<dialog id="help" aria-labelledby="help-title"><div class="kicker">The stitcher’s guide</div><h2 id="help-title">Help Luma lift off</h2>
+  <ol>
+    <li>Pick a building and choose an empty spot. Use every building. To move or swap, select a placed piece and a second spot. Tap the same piece twice to lift it off.</li>
+    <li>Every <b>cottage</b> needs a <b>kiln</b> beside it on the same wing. A kiln warms both neighbors. Each <b>bell</b> belongs on an outer ×3 spot.</li>
+    <li>Balance both totals. Multiply weight by distance. A kiln weighs 2, so it adds 4 at ×2. Wind adds to the right wing.</li>
+    <li>Leave torn spots empty. Gold knots hold tied buildings in place. Take flight when both wings are ready.</li>
+  </ol>
+  <p class="fine">Press 1–6 for spots from left to right. C, K and B choose a building. Z undoes a move. Escape clears your selection. Use Tab and Enter to reach any control.</p>
+  <button id="ok" class="go">Back to the wings</button>
+</dialog>
+<dialog id="end" aria-labelledby="end-title"><div class="kicker ornament">All 15 crossings complete</div>
+  <svg viewBox="0 0 380 104" class="finale" aria-hidden="true">
+    <path d="M10 84Q123 4 189 82Q272 33 370 84" fill="#385966"/>
+    <circle cx="190" cy="53" r="43" fill="#ffe7a9"/>
+    <path d="M0 74L91 39L157 79L226 55L277 73L352 51L380 80V104H0Z" fill="#184557"/>
+    <path d="M0 87Q127 65 185 81Q300 57 380 87V104H0Z" fill="#0a1d2c"/>
+    <g fill="#143040" stroke="#f6c783" stroke-width="1.4"><path d="M108 84V67L121 55L134 67V84ZM152 89V63L172 45L192 63V89ZM201 78V41L212 24L223 41V78ZM242 86V63L257 51L272 63V86Z"/></g>
+    <path fill="#ffda83" d="M116 69h9v9h-9zM160 68h8v10h-8zM175 68h8v10h-8zM208 43h8v11h-8zM253 66h8v11h-8z"/>
+  </svg>
+  <h2 id="end-title">The valley is awake.</h2><p>Someone rings the bell from the ground. Fifteen times, a window lights in answer. Luma folds her wings in the first warmth of morning.</p>
+  <p id="journey"></p><button id="again" class="go">Play again</button> <button id="stay">View the village</button>
+</dialog>
 <noscript>Enable JavaScript to play this offline game.</noscript>
 <script>
 'use strict';
@@ -135,7 +301,17 @@ const levels=[
  {title:'Bell at dusk',kit:'BCKK',wind:0,story:'The bell must hang at the very edge, where the wind can reach it.',hint:'Try the bell at the far right. A kiln near the body on that wing gives a total of 5.'},
  {title:'A shared hearth',kit:'CCCKK',wind:0,story:'Three families are coming aboard. Two can share the same fire.',hint:'A kiln in the middle can warm two cottages at once. Can the other wing reach 8 with just two pieces?'},
  {title:'Crosswind',kit:'BCCKK',wind:2,story:'A gust presses down on the right. The bell can steady the other wing.',hint:'Use the left tip for the bell. Put its neighboring cottage between the bell and a kiln.'},
- {title:'The last crossing',kit:'BCCCKK',wind:1,story:'Across the pass, a single light answers. Carry everyone home.',hint:'Two cottages around a kiln make 8. Let the lighter side carry the bell and the wind.'}
+ {title:'A light in the pass',kit:'BCCCKK',wind:1,story:'Across the pass, a single light answers. Carry everyone home.',hint:'Two cottages around a kiln make 8. Let the lighter side carry the bell and the wind.'},
+ {title:'A second signal',kit:'CCKK',wind:0,start:'......',blocked:[0,5],story:'The village is safe. Two more lights blink in the gorge. Ice seals both tips.',hint:'Leave the sealed tips empty. Mirror each building across the wings.'},
+ {title:'Torn silk',kit:'BCKK',wind:1,start:'......',blocked:[1],story:'A thorn catches the left wing. A thread still holds beyond the tear.',hint:'Heat cannot cross the gap. Hang the bell on the isolated left tip.'},
+ {title:'The smith’s knot',kit:'BBCKK',wind:0,start:'.K....',fixed:[1],story:'The smith ties down a kiln. Twin bells will guide the search through the fog.',hint:'The bells cancel each other out. Match the fixed kiln’s 4 with two buildings on the right.'},
+ {title:'The watch house',kit:'CKKK',wind:2,start:'....C.',fixed:[4],blocked:[2],story:'The watch house is tied in place. Its keeper has three fires to send uphill.',hint:'A kiln on the right tip heats the keeper and adds 6. Count the wind before filling the left wing.'},
+ {title:'Under the cornice',kit:'BCCKK',wind:3,start:'..C...',fixed:[2],blocked:[5],story:'The right tip freezes shut. A child in the tied cottage listens for the bell.',hint:'The bell and the wind each add 3. Warm the fixed cottage from the left and mirror that pair.'},
+ {title:'The ridge road',kit:'CCKKK',wind:2,start:'......',blocked:[3],story:'The fog lifts. A line of lanterns climbs the ridge toward Luma.',hint:'Give the right wing a kiln and a cottage. Put the spare kiln on the left, close to Luma.'},
+ {title:'The high gale',kit:'BCKKK',wind:5,start:'.C....',fixed:[1],story:'A gale pulls at the seams. The ridge keeper holds fast between two ropes.',hint:'Give the fixed cottage a kiln on each side. The wind already supplies half the weight needed on the right.'},
+ {title:'An answering bell',kit:'BBCCKK',wind:1,start:'......',story:'The ice falls away. From somewhere below, a second bell answers the first.',hint:'Hang a bell on each tip. Put the left kiln one step farther out than the right kiln.'},
+ {title:'Bread at sunrise',kit:'CCCKKK',wind:2,start:'......',story:'The bakers open their shutters. Warm bread passes from wing to wing.',hint:'Let a single kiln warm two cottages on the right. The left wing needs two kilns to match the wind.'},
+ {title:'The valley wakes',kit:'BCCKKK',wind:4,start:'......',story:'Daybreak spills across the roofs. One last bell will call the valley home.',hint:'Hang the bell on the right. Keep its kiln near Luma so the wind can do the rest.'}
 ];
 const pieces={C:{name:'Cottage',w:1},K:{name:'Kiln',w:2},B:{name:'Bell',w:1}};
 const dist=[3,2,1,1,2,3], positions=[[12.6,34],[25.6,41.2],[38.3,45.3],[61.7,45.3],[74.4,41.2],[87.4,34]];
@@ -153,7 +329,8 @@ function assess(board,lv){
  });
  const remaining=Object.keys(pieces).map(k=>[k,lv.kit.split(k).length-1-board.filter(x=>x===k).length]);
  const rest=remaining.reduce((n,p)=>n+Math.max(0,p[1]),0);
- return {left,right,cold,wrong,warm,rest,remaining,win:remaining.every(p=>p[1]===0)&&!cold.length&&!wrong.length&&left===right};
+ const legal=(lv.fixed||[]).every(i=>board[i]===lv.start[i])&&(lv.blocked||[]).every(i=>board[i]==='.');
+ return {left,right,cold,wrong,warm,rest,remaining,legal,win:legal&&remaining.every(p=>p[1]===0)&&!cold.length&&!wrong.length&&left===right};
 }
 function icon(v,hot=true){
  const fire=hot?'#ffe091':'#8ec3dd';
@@ -203,14 +380,104 @@ function focusChapter(){
  $('chap').focus({preventScroll:true});
  window.scrollTo(0,0);
 }
+const acts=['First light','The torn pass','Dawn convoy'];
+const number=n=>String(n).padStart(2,'0');
+let moves=0,canSave=true;
+function validList(list){
+ return Array.isArray(list)&&list.length<=levels.length&&list.length===new Set(list).size&&
+   list.every(i=>Number.isInteger(i)&&i>=0&&i<levels.length);
+}
+function readJourney(){
+ let raw;
+ try{raw=window.localStorage.getItem('hemlight.v1')}catch{canSave=false;return null}
+ if(!raw||raw.length>1200)return null;
+ try{
+   const data=JSON.parse(raw);
+   if(!data||!Number.isInteger(data.level)||!levels[data.level]||!Number.isSafeInteger(data.moves)||data.moves<0||
+      !validList(data.finished)||!validList(data.usedHints)||typeof data.board!=='string'||!/^[.KCB]{6}$/.test(data.board))return null;
+   const state=assess([...data.board],levels[data.level]);
+   if(!state.legal||state.remaining.some(([,n])=>n<0)||(data.finished.length===levels.length&&!state.win))return null;
+   return data;
+ }catch{return null}
+}
+let pending=readJourney(),reviewing=false;
+function saveJourney(){
+ if(reviewing){$('saveState').textContent='Journey complete · Reviewing the route';return}
+ if(canSave){
+   try{
+     const record={level,board:board.join(''),moves,finished:[...finished],usedHints:[...usedHints]};
+     window.localStorage.setItem('hemlight.v1',JSON.stringify(record));
+   }catch{canSave=false}
+ }
+ $('saveState').textContent=canSave?'Saved on this device':'Progress lasts until you close the game';
+}
+function showTitle(){
+ const exists=!first||!!pending;
+ $('begin').textContent=exists?'Continue journey':'Begin the journey';
+ $('resetProgress').hidden=!exists;
+ $('itinerary').textContent=exists?((pending?.finished.length??finished.size)+' of 15 crossings complete'):'3 chapters  ·  15 crossings  ·  No timer';
+}
 function updateChapters(){
  chapters.forEach((o,i)=>{o.textContent='Crossing '+(i+1)+(finished.has(i)?' ✓':'')});
- $('step').textContent='Crossing 0'+(level+1)+' / 05'+(finished.has(level)?' · Complete':'');
+ const act=Math.floor(level/5);
+ $('game').dataset.act=String(act);
+ $('step').textContent=acts[act]+'   /   '+number(level+1)+' of 15'+(finished.has(level)?'   ·   Complete':'');
+ $('count').textContent=finished.size+'/15';
+ const lv=levels[level],conditions=[];
+ if(lv.blocked?.length)conditions.push('Torn spots stay empty');
+ if(lv.fixed?.length)conditions.push('Gold knots hold buildings in place');
+ $('ruleNote').textContent=conditions.length?conditions.join('  ·  '):'Balance both wings  ·  Weight × distance';
 }
-function start(n){
+function routeMap(){
  if(locked)return;
+ $('mapList').replaceChildren();
+ acts.forEach((title,act)=>{
+   const col=document.createElement('section'),heading=document.createElement('h3');
+   heading.textContent=title;col.appendChild(heading);
+   for(let n=act*5;n<act*5+5;n++){
+     const b=document.createElement('button');
+     const done=finished.has(n);
+     b.innerHTML='<span>'+number(n+1)+'</span>'+levels[n].title+(done?' ✓':'');
+     b.setAttribute('aria-label','Crossing '+(n+1)+', '+levels[n].title+(done?', complete':''));
+     if(done)b.classList.add('done');
+     if(n===level)b.setAttribute('aria-current','true');
+     b.onclick=()=>{$('map').close();if(level!==n)start(n);focusChapter()};
+     col.appendChild(b);
+   }
+   $('mapList').appendChild(col);
+ });
+ $('map').showModal();
+}
+function showEnding(){
+ $('journey').textContent=moves+' moves  ·  '+(15-usedHints.size)+' crossings without hints';
+ if(!$('end').open)$('end').showModal();
+}
+function resume(){
+ $('intro').hidden=true;$('game').hidden=false;
+ if(first){
+   first=false;
+   if(pending){
+     finished=new Set(pending.finished);usedHints=new Set(pending.usedHints);moves=pending.moves;
+     start(pending.level,pending.board);pending=null;
+   }else start(0);
+ }
+ focusChapter();
+ if(finished.size===levels.length)showEnding();
+}
+$('mapOpen').onclick=routeMap;
+$('mapClose').onclick=()=>$('map').close();
+$('resetProgress').onclick=()=>$('confirmReset').showModal();
+$('keep').onclick=()=>$('confirmReset').close();
+$('forget').onclick=()=>{
+ try{window.localStorage.removeItem('hemlight.v1')}catch{canSave=false}
+ first=true;pending=null;reviewing=false;level=0;moves=0;finished.clear();usedHints.clear();board=[];historyStack=[];clearPick();
+ $('confirmReset').close();showTitle();$('begin').focus();
+};
+showTitle();
+function start(n,savedBoard){
+ if(locked||!Number.isInteger(n)||!levels[n])return;
  level=n;const lv=levels[level];
- board=(lv.start||'......').split('');historyStack=[];clearPick();
+ board=(savedBoard||lv.start||'......').split('');historyStack=[];clearPick();
  $('picker').value=String(n);updateChapters();$('chap').textContent=lv.title;$('story').textContent=lv.story;
  chooseFirst();render();
 }
@@ -223,14 +490,14 @@ function selectType(k){
  clearPick();selected=k;render();tone(327);
 }
 function change(i){
- if(locked)return;
+ if(locked||levels[level].blocked?.includes(i)||levels[level].fixed?.includes(i))return;
  manual='';
  if(from===null&&!selected){
    if(board[i]==='.'){manual='Choose a building in the tray or pick one up from a wing.';render();return}
    from=i;render();tone(330);return;
  }
  if(from===null&&board[i]!=='.'){selected=null;from=i;render();return}
- historyStack.push([...board]);
+ historyStack.push([...board]);if(!reviewing)moves++;
  if(from!==null){
    if(from===i)board[i]='.';else [board[i],board[from]]=[board[from],board[i]];
  }else board[i]=selected;
@@ -254,27 +521,35 @@ function render(){
  $('moth').style.transform='rotate('+Math.max(-4.5,Math.min(4.5,d*1.2))+'deg)';
  buttons.forEach((b,i)=>{
    const v=board[i],cold=s.cold.includes(i),wrong=s.wrong.includes(i);
-   const label=(i<3?'Left':'Right')+' ×'+dist[i];
+   const sealed=lv.blocked?.includes(i),fixed=lv.fixed?.includes(i);
+   b.disabled=!!(sealed||fixed);
+   const label='Spot '+(i+1)+', '+(sealed?'torn, unavailable, ':fixed?'tied, cannot move, ':'')+(i<3?'Left':'Right')+' ×'+dist[i];
    b.setAttribute('aria-label',label+', '+(v==='.'?'empty':pieces[v].name+' adds '+dist[i]*pieces[v].w)+(cold?', cold':v==='C'?', warm':'')+(wrong?', must move to tip':''));
    b.title=b.getAttribute('aria-label');b.setAttribute('aria-pressed',String(from===i));
-   b.className='pin'+(v!=='.'?' filled':'')+(cold?' cold':v==='C'?' hot':'')+(wrong?' invalid':'')+(i===from?' pick':'')+(v==='.'&&(selected||from!==null)?' ok':'');
-   b.innerHTML=(v==='.'?'':icon(v,!cold))+'<span class="factor">'+(wrong?'Tip! ':cold?'Cold ':v==='C'?'Lit ':'')+'×'+dist[i]+'</span>';
+   b.className='pin'+(sealed?' sealed':fixed?' fixed':'')+(v!=='.'?' filled':'')+(cold?' cold':v==='C'?' hot':'')+(wrong?' invalid':'')+(i===from?' pick':'')+(!sealed&&v==='.'&&(selected||from!==null)?' ok':'');
+   b.innerHTML=(v==='.'?'':icon(v,!cold))+'<span class="factor">'+(sealed?'Torn':(wrong?'Tip! ':cold?'Cold ':v==='C'?'Lit ':'')+'×'+dist[i])+'</span>';
  });
  drawTray(s);
  let state=[];
  if(s.rest)state.push('Place '+s.rest+' more '+(s.rest===1?'building':'buildings'));
  if(s.cold.length)state.push(s.cold.length+(s.cold.length===1?' cold cottage':' cold cottages'));
- if(s.wrong.length)state.push('Move the bell to ×3');
+ if(s.wrong.length)state.push('Bells need a ×3 tip');
  if(!s.rest&&!s.cold.length&&!s.wrong.length&&d)state.push('Shift weight toward the '+(d>0?'left':'right'));
  $('status').textContent=s.win?'Every cottage is warm. Luma is ready to fly.':state.join('   ·   ');
  const last=finished.size===levels.length-1&&!finished.has(level);
  const prompt=s.win?(last?'Fly home to finish the journey.':'Take flight to cross the pass.'):
    s.rest?'Choose a building in the tray, then choose an empty spot.':'Select two buildings to swap them, or select the same building twice to remove it.';
  $('message').textContent=manual||(from!==null?'Choose a second spot to move or swap. Tap the same spot again to lift this piece off.':selected?pieces[selected].name+' selected. '+(selected==='C'?'Choose a spot next to a kiln on the same wing.':selected==='B'?'Choose an outer ×3 spot.':'Choose a spot to warm the cottages on either side.'):prompt);
- $('undo').disabled=!historyStack.length;$('launch').disabled=!s.win;$('launch').textContent=last?'Fly home':'Take flight';
+ $('kit').classList.toggle('ready',s.win);
+ $('moves').textContent=moves+(moves===1?' move':' moves');
+ saveJourney();
+ $('undo').disabled=!historyStack.length;
+ $('launch').disabled=!reviewing&&!s.win;
+ $('launch').textContent=reviewing?'View ending':last?'Fly home':'Take flight';
 }
 function undo(){if(locked||!historyStack.length)return;board=historyStack.pop();clearPick();chooseFirst();render();tone(220)}
 function launch(){
+ if(reviewing){showEnding();return}
  if(locked||!assess(board,levels[level]).win)return;
  locked=true;finished.add(level);$('picker').disabled=true;$('launch').disabled=true;
  $('fly').classList.remove('arriving');$('fly').classList.add('flying');$('fly').inert=true;
@@ -282,7 +557,7 @@ function launch(){
  setTimeout(()=>{
    locked=false;$('picker').disabled=false;$('fly').classList.remove('flying');$('fly').inert=false;
    if(finished.size===levels.length){
-     updateChapters();render();$('journey').textContent='5 crossings completed  ·  '+usedHints.size+' with hints';if(!$('end').open)$('end').showModal();
+     updateChapters();render();showEnding();
    }else{
      let next=(level+1)%levels.length;while(finished.has(next))next=(next+1)%levels.length;
      start(next);$('fly').classList.add('arriving');focusChapter();
@@ -297,14 +572,14 @@ Object.keys(pieces).forEach(k=>{
 });
 levels.forEach((l,i)=>{const o=document.createElement('option');o.value=i;chapters.push(o);$('picker').appendChild(o)});
 $('picker').onchange=e=>start(Number(e.target.value));$('undo').onclick=undo;$('launch').onclick=launch;
-$('begin').onclick=()=>{$('intro').hidden=true;$('game').hidden=false;if(first){start(0);first=false}focusChapter()};
-$('home').onclick=()=>{if(!locked){$('game').hidden=true;$('intro').hidden=false;$('begin').textContent='Resume the crossing';$('begin').focus({preventScroll:true});window.scrollTo(0,0)}};
+$('begin').onclick=resume;
+$('home').onclick=()=>{if(!locked){$('game').hidden=true;$('intro').hidden=false;showTitle();$('begin').focus({preventScroll:true});window.scrollTo(0,0)}};
 $('rules').onclick=()=>{if(!locked)$('help').showModal()};$('ok').onclick=()=>$('help').close();
-$('hint').onclick=()=>{if(!locked){manual=levels[level].hint;usedHints.add(level);render()}};
+$('hint').onclick=()=>{if(!locked){manual=levels[level].hint;if(!reviewing)usedHints.add(level);render()}};
 function finishJourney(replay){
- $('end').close();finished.clear();usedHints.clear();
- if(replay)start(0);
- else{updateChapters();render()}
+ $('end').close();reviewing=!replay;
+ if(replay){finished.clear();usedHints.clear();moves=0;start(0)}
+ else{historyStack=[];updateChapters();render()}
  focusChapter();
 }
 $('reset').onclick=()=>start(level);
@@ -313,7 +588,7 @@ $('end').oncancel=e=>{e.preventDefault();finishJourney(false)};
 $('again').onclick=()=>finishJourney(true);
 $('sound').onclick=toggleSound;
 document.addEventListener('keydown',e=>{
- if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||locked||$('game').hidden||$('help').open||$('end').open||e.target.tagName==='SELECT')return;
+ if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||locked||$('game').hidden||$('map').open||$('help').open||$('end').open||e.target.tagName==='SELECT')return;
  const k=e.key.toUpperCase();
  if(/^[1-6]$/.test(k))change(Number(k)-1);
  else if(Object.hasOwn(pieces,k))selectType(k);
