@@ -1,0 +1,8 @@
+# Include only reviewed project files. Keep local research and builds off GitHub.
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/Hemlight.html
+!/test-hemlight.cjs
+!/verify-privacy.cjs
