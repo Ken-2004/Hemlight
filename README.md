@@ -2,6 +2,8 @@
 
 A winter village travels on the wings of a giant moth. Keep its cottages warm while balancing the two wings through 15 short puzzles. The entire game runs from one HTML file, with no install, account or server.
 
+[Play Hemlight in your browser](https://portfolio-site-orpin-five-52.vercel.app/play/hemlight/)
+
 ![The dawn chapter with two bells, one warm cottage and one cottage still waiting for a kiln.](docs/hemlight.png)
 
 ## Play offline

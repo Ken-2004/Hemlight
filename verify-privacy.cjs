@@ -83,7 +83,11 @@ function verifyFile(name, bytes) {
   }
   check(Buffer.isBuffer(bytes) && isUtf8(bytes) && !bytes.includes(0), 'expected UTF-8 text');
   const source = bytes.toString('utf8');
-  const text = (name === 'Hemlight.html' ? checkGame(source) : source).normalize('NFKC');
+  // Only the README may carry one standalone link to the published game.
+  // Check the exact line before normalization and scan every other reference.
+  const playLink = /^\[Play Hemlight in your browser\]\(https[:]\/\/portfolio-site-orpin-five-52\.vercel\.app\/play\/hemlight\/\)$/m;
+  const body = name === 'README.md' ? source.replace(playLink, '') : source;
+  const text = (name === 'Hemlight.html' ? checkGame(body) : body).normalize('NFKC');
   for (const [reason, pattern] of commonRules) check(!pattern.test(text), name + ' contains possible ' + reason);
   return true;
 }
